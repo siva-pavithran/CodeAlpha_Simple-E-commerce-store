@@ -1,0 +1,22 @@
+<!-- templates/checkout.html -->
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h2>Checkout</h2>
+
+{% if not items %}
+<p>No items to checkout. <a href="{{ url_for('home') }}">Go shopping</a></p>
+{% else %}
+<h3>Order summary</h3>
+<ul>
+    {% for item in items %}
+    <li>{{ item.product.name }} x {{ item.qty }} = ₹{{ item.line_total }}</li>
+    {% endfor %}
+</ul>
+<p class="cart-total">Total: ₹{{ total }}</p>
+
+<form action="{{ url_for('checkout') }}" method="post">
+    <button type="submit" class="btn">Place order</button>
+</form>
+{% endif %}
+{% endblock %}

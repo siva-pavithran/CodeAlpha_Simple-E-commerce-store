@@ -1,0 +1,22 @@
+<!-- templates/product.html -->
+{% extends "base.html" %}
+{% block title %}Product{% endblock %}
+{% block content %}
+<div class="product-detail">
+    <h2>{{ product.name }}</h2>
+
+    {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+    {% endif %}
+
+    <p class="price">Price: ₹{{ product.price }}</p>
+    <p>{{ product.description }}</p>
+    <p>In stock: {{ product.stock }}</p>
+
+    <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="post">
+        <button type="submit" class="btn">Add to cart</button>
+    </form>
+
+    <p><a href="{{ url_for('home') }}">Back to products</a></p>
+</div>
+{% endblock %}
